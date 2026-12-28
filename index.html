@@ -2,58 +2,34 @@
 <html lang="ar" dir="rtl">
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="theme-color" content="#080914"><meta name="apple-mobile-web-app-capable" content="yes">
-<title>MOON VR — Personal Mobile Cinema</title>
+<meta name="theme-color" content="#080b14"><title>MOON VR</title>
 <style>
-:root{--bg:#080914;--panel:#111426;--line:#292e4c;--txt:#f5f6ff;--muted:#9ca4c6;--a:#8d6bff;--b:#35c8ff}
-*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 50% -15%,#292052,#0b0d1c 48%,#060710);color:var(--txt);font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}
-.wrap{max-width:960px;margin:auto;padding:18px 14px 40px}.top{display:flex;align-items:center;justify-content:space-between}.brand{display:flex;gap:10px;align-items:center}.moon{width:44px;height:44px;border-radius:15px;background:linear-gradient(135deg,var(--a),var(--b));display:grid;place-items:center;font-size:25px}.brand h1{font-size:20px;letter-spacing:2px;margin:0}.brand small,.muted,.note{color:var(--muted)}.brand small{font-size:10px}.hero,.card,.screen{border:1px solid var(--line);border-radius:20px;background:#111426dd;padding:17px;margin-top:14px}.hero{padding:24px;background:linear-gradient(125deg,#1b1d3b,#101a2b)}.hero h2{font-size:26px;margin:8px 0}.hero p,.note{font-size:12px;line-height:1.7;color:#b7bdd8}.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.card h3{font-size:15px;margin:0 0 13px}.btns{display:flex;gap:8px;flex-wrap:wrap}button{border:1px solid #343a5d;background:linear-gradient(135deg,#222746,#151a30);color:white;border-radius:12px;padding:11px 14px;font-size:13px}button.primary{border:0;background:linear-gradient(110deg,#7656f6,#268edc);font-weight:700}input{background:#090d1c;border:1px solid #343a5d;color:white;border-radius:11px;padding:12px;min-width:0;flex:1;direction:ltr}.field{display:flex;gap:7px}.tiles{display:grid;grid-template-columns:repeat(3,1fr);gap:7px}.tile{padding:0;overflow:hidden}.swatch{height:55px;display:block}.tile span:last-child{display:block;padding:8px;font-size:11px}.row{display:flex;justify-content:space-between;align-items:center;gap:10px;margin:11px 0;font-size:13px}.row input{flex:0 1 54%;padding:0;accent-color:var(--a)}.viewer{background:#05060c;border-radius:14px;overflow:hidden;padding:8px;min-height:180px;display:flex;align-items:center;justify-content:center}.stereo{width:100%;display:grid;grid-template-columns:1fr 1fr;gap:4px;aspect-ratio:16/6;transform-origin:center}.eye{background:#080a12;overflow:hidden;border:1px solid #ffffff18;min-width:0}.eye iframe{width:100%;height:100%;border:0}.placeholder{height:100%;display:grid;place-items:center;color:#8992b7;font-size:12px;text-align:center}.status{font-size:11px;color:#a9e8ff;margin-top:9px;min-height:15px}.note{margin-top:9px}.foot{text-align:center;color:#737c9e;font-size:10px;margin-top:22px}.hidden{display:none}
-@media(max-width:620px){.grid{grid-template-columns:1fr}.hero h2{font-size:23px}.stereo{aspect-ratio:16/7}}
+:root{color-scheme:dark}*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 50% -20%,#18294b 0,#080b14 55%);color:#f5f7ff;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;min-height:100vh}
+main{max-width:760px;margin:auto;padding:26px 18px 40px}.brand{text-align:center;margin:8px 0 28px}.orb{width:54px;height:54px;border:1px solid #6c91ff;border-radius:50%;margin:0 auto 12px;display:grid;place-items:center;box-shadow:0 0 28px #547cff55;font-size:25px}.brand h1{font-size:30px;letter-spacing:5px;margin:0}.brand p{color:#9ba9c8;margin:9px 0 0;font-size:13px}
+.panel{background:#111827dd;border:1px solid #26334d;border-radius:20px;padding:18px;box-shadow:0 18px 55px #0005}.label{display:block;color:#bdc9e2;font-size:13px;margin:0 0 9px}input{width:100%;padding:15px;border-radius:12px;border:1px solid #34435f;background:#090f1d;color:white;font-size:15px;outline:none}input:focus{border-color:#7194ff}.actions{display:flex;gap:9px;margin-top:12px}button{border:0;border-radius:12px;padding:14px 16px;font-weight:700;font-size:14px;cursor:pointer}.primary{background:#6688ff;color:#071126;flex:1}.secondary{background:#202c43;color:#dce6ff}.hint{font-size:12px;color:#9ba9c8;line-height:1.8;margin:13px 2px 0}
+.viewer{margin-top:18px;background:#03050a;border:1px solid #2b3851;border-radius:18px;overflow:hidden;display:none}.viewer-head{display:flex;justify-content:space-between;align-items:center;padding:12px 14px;color:#b7c6e6;font-size:12px}.eyes{display:grid;grid-template-columns:1fr 1fr;gap:3px;padding:0 5px 7px;direction:ltr}.eye{aspect-ratio:1/1;overflow:hidden;background:#000;position:relative}.eye iframe{width:200%;height:100%;border:0;position:absolute;top:0}.eye:first-child iframe{left:0}.eye:last-child iframe{right:0}.eye span{position:absolute;z-index:2;top:7px;left:8px;color:#ffffff70;font-size:9px;pointer-events:none}.viewer-note{padding:0 13px 13px;color:#7888a7;font-size:11px;line-height:1.7}.footer{text-align:center;color:#667694;font-size:11px;margin-top:22px}
+@media(min-width:600px){.eyes{gap:8px;padding:0 12px 12px}.eye{aspect-ratio:1.15/1}}
 </style></head>
-<body><main class="wrap">
-<header class="top"><div class="brand"><div class="moon">☾</div><div><h1>MOON VR</h1><small>YOUR PERSONAL CINEMA</small></div></div><span class="muted" style="font-size:11px">MOBILE VR EXPERIENCE</span></header>
-<section class="hero"><div style="color:#b4a5ff;font-size:11px;letter-spacing:2px">ENTER A DIFFERENT WORLD</div><h2>سينماك… بمكانك</h2><p>شغّل الفيديو داخل شاشة مقسومة لنظارة الموبايل، غيّر الخلفية والحجم والمسافة واضبط المشهد مثل ما تريد.</p><div class="btns"><button class="primary" id="enter">دخول وضع VR</button><button id="jumpYT">YouTube</button><button id="jumpWeb">المتصفح</button></div></section>
-<div class="grid">
-<section class="card" id="ytCard"><h3>▶ مشغل YouTube</h3><div class="field"><input id="yt" placeholder="رابط فيديو أو Video ID"><button class="primary" id="loadYT">تشغيل</button></div><p class="note">يدعم روابط الفيديو العادية والتضمين الرسمي. بعض الفيديوهات تمنع التشغيل المضمّن. ابدأ التشغيل داخل كل عين عند الحاجة.</p></section>
-<section class="card" id="webCard"><h3>⌕ متصفح داخل الشاشة</h3><div class="field"><input id="url" placeholder="https://example.com"><button id="openWeb">فتح</button></div><p class="note">بعض المواقع تمنع العرض داخل إطار مضمّن، وهذا قيد أمني من الموقع نفسه.</p></section>
-<section class="card"><h3>◈ الخلفيات</h3><div class="tiles">
-<button class="tile" data-bg="cinema"><i class="swatch" style="background:radial-gradient(ellipse,#564078,#090812 75%)"></i><span>سينما</span></button>
-<button class="tile" data-bg="space"><i class="swatch" style="background:radial-gradient(circle at 70% 30%,#3c5b92,#070916 65%)"></i><span>فضاء</span></button>
-<button class="tile" data-bg="room"><i class="swatch" style="background:linear-gradient(135deg,#30435b,#101325)"></i><span>غرفة</span></button>
-<button class="tile" data-bg="beach"><i class="swatch" style="background:linear-gradient(#507caa 45%,#c9a66d 46%,#463c32)"></i><span>شاطئ</span></button>
-<button class="tile" data-bg="mountain"><i class="swatch" style="background:linear-gradient(#506b9b 45%,#273d3b 46%,#10191b)"></i><span>جبال</span></button>
-<button class="tile" data-bg="black"><i class="swatch" style="background:#000"></i><span>أسود</span></button></div></section>
-<section class="card"><h3>⚙ إعدادات الشاشة</h3>
-<div class="row"><label>حجم الشاشة</label><input id="size" type="range" min="65" max="145" value="100"></div>
-<div class="row"><label>تباعد العينين</label><input id="ipd" type="range" min="0" max="18" value="4"></div>
-<div class="row"><label>انحناء الحواف</label><input id="curve" type="range" min="0" max="30" value="0"></div>
-<div class="row"><label>سطوع الواجهة</label><input id="bright" type="range" min="50" max="130" value="100"></div>
-<div class="btns"><button id="up">↑ رفع</button><button id="down">↓ خفض</button><button id="left">← يسار</button><button id="right">يمين →</button><button id="rotate">تدوير 90°</button><button id="reset">إعادة ضبط</button></div>
-<p class="note">تباعد العينين هنا تعديل بصري بين اللوحتين وليس قياس IPD طبي دقيق.</p></section></div>
-<section class="screen" id="screen"><div class="row"><b>◉ شاشة العرض المزدوجة</b><span id="mode" class="muted">وضع عادي</span></div>
-<div class="viewer" id="viewer"><div class="stereo" id="stereo"><div class="eye" id="eyeL"><div class="placeholder">العين اليسرى<br>حمّل فيديو للبدء</div></div><div class="eye" id="eyeR"><div class="placeholder">العين اليمنى<br>حمّل فيديو للبدء</div></div></div></div>
-<div class="btns" style="margin-top:10px"><button id="toggleVR" class="primary">تقسيم VR: إيقاف</button><button id="fullscreen">ملء الشاشة</button><button id="play">تشغيل / إيقاف</button></div><div class="status" id="status"></div></section>
-<section class="card"><h3>✋ الكاميرا والتحكم</h3><p class="note">يمكن تشغيل معاينة كاميرا الآيفون بعد منح الإذن. تتبع الأصابع والنقر الهوائي غير مفعّل في هذا الإصدار؛ التحكم الحالي عبر اللمس والأزرار.</p><div class="btns"><button id="cam">تفعيل الكاميرا</button><button id="camOff">إيقاف الكاميرا</button></div><video id="preview" autoplay muted playsinline class="hidden" style="width:100%;margin-top:10px;border-radius:12px"></video><div id="camStatus" class="status"></div></section>
-<div class="foot">MOON VR • Mobile VR Cinema</div></main>
+<body><main>
+<header class="brand"><div class="orb">◉</div><h1>MOON VR</h1><p>مساحتك لمشاهدة الفيديو داخل نظارة الواقع الافتراضي</p></header>
+<section class="panel">
+<label class="label" for="url">الصق رابط فيديو YouTube هنا</label>
+<input id="url" type="url" inputmode="url" placeholder="https://www.youtube.com/watch?v=..." autocomplete="off">
+<div class="actions"><button class="primary" id="open">تشغيل داخل النظارة</button><button class="secondary" id="full">ملء الشاشة</button></div>
+<p class="hint">حط الآيفون داخل النظارة بعد تشغيل الفيديو. اضبط العدسات حتى تتطابق الصورتان مع عينيك، وخلي الهاتف بالوضع الأفقي.</p>
+</section>
+<section class="viewer" id="viewer">
+<div class="viewer-head"><span>وضع النظارة · صورتان للعينين</span><button class="secondary" id="close" style="padding:7px 11px">إغلاق</button></div>
+<div class="eyes"><div class="eye"><span>LEFT</span><iframe id="left" allow="autoplay; encrypted-media; picture-in-picture; fullscreen; gyroscope; accelerometer" allowfullscreen></iframe></div><div class="eye"><span>RIGHT</span><iframe id="right" allow="autoplay; encrypted-media; picture-in-picture; fullscreen; gyroscope; accelerometer" allowfullscreen></iframe></div></div>
+<div class="viewer-note">ملاحظة: هذا تقسيم للشاشة لعرض الفيديو داخل نظارة الهاتف، وليس تحويل الفيديو العادي إلى تصوير ثلاثي الأبعاد حقيقي. فيديوهات 360° تعتمد على دعم YouTube للتضمين.</div>
+</section>
+<div class="footer">MOON VR · تجربة مشاهدة على iPhone</div>
+</main>
 <script>
-const $=x=>document.getElementById(x),s={vr:false,bg:'cinema',size:100,ipd:4,curve:0,bright:100,x:0,y:0,rot:0,yt:null,web:null,stream:null};
-function msg(t){$('status').textContent=t}
-function getId(v){try{let u=new URL(v);if(u.hostname.includes('youtu.be'))return u.pathname.slice(1).split('/')[0];if(u.searchParams.get('v'))return u.searchParams.get('v');let m=u.pathname.match(/\/(?:embed|shorts)\/([^/?]+)/);if(m)return m[1]}catch(e){}return /^[\w-]{11}$/.test(v.trim())?v.trim():null}
-function render(){let src=s.yt?'https://www.youtube-nocookie.com/embed/'+s.yt+'?playsinline=1&rel=0&controls=1':s.web;['eyeL','eyeR'].forEach((k,i)=>{let el=$(k);el.innerHTML='';if(src){let f=document.createElement('iframe');f.src=src;f.allow='accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share; fullscreen';f.referrerPolicy='strict-origin-when-cross-origin';f.title=i?'Right eye':'Left eye';el.appendChild(f)}else{let d=document.createElement('div');d.className='placeholder';d.innerHTML=(i?'العين اليمنى':'العين اليسرى')+'<br>حمّل فيديو للبدء';el.appendChild(d)}})}
-function apply(){let st=$('stereo');st.style.width=s.size+'%';st.style.gap=s.ipd+'px';st.style.borderRadius=s.curve+'px';st.style.transform='translate('+s.x+'px,'+s.y+'px) rotate('+s.rot+'deg)';st.style.aspectRatio=s.vr?'16/6':'16/7';$('screen').style.filter='brightness('+s.bright+'%)';$('viewer').style.background={cinema:'radial-gradient(ellipse at 50% 10%,#49365e,#080812 75%)',space:'radial-gradient(circle at 70% 25%,#344c7a,#070916 65%)',room:'linear-gradient(135deg,#26364d,#101325)',beach:'linear-gradient(#507caa 45%,#b49a70 46%,#332c2b)',mountain:'linear-gradient(#506b9b 45%,#273d3b 46%,#10191b)',black:'#000'}[s.bg];$('mode').textContent=s.vr?'وضع VR مزدوج':'وضع عادي';$('toggleVR').textContent='تقسيم VR: '+(s.vr?'تشغيل':'إيقاف')}
-$('loadYT').onclick=()=>{let id=getId($('yt').value);if(!id){msg('الرابط أو معرّف الفيديو غير صحيح');return}s.yt=id;s.web=null;render();msg('تم تحميل الفيديو. قد يتطلب تشغيل كل نصف ضغط زر التشغيل داخل المشغل.')};
-$('yt').onkeydown=e=>{if(e.key==='Enter')$('loadYT').click()};
-$('openWeb').onclick=()=>{let u=$('url').value.trim();if(!/^https?:\/\//i.test(u))u='https://'+u;try{new URL(u);s.web=u;s.yt=null;render();msg('تمت محاولة فتح الموقع؛ قد يمنع الموقع التضمين.')}catch(e){msg('عنوان غير صالح')}};
-$('url').onkeydown=e=>{if(e.key==='Enter')$('openWeb').click()};
-$('toggleVR').onclick=()=>{s.vr=!s.vr;apply()};$('enter').onclick=()=>{s.vr=true;apply();$('screen').scrollIntoView({behavior:'smooth'})};
-$('jumpYT').onclick=()=>$('ytCard').scrollIntoView({behavior:'smooth'});$('jumpWeb').onclick=()=>$('webCard').scrollIntoView({behavior:'smooth'});
-[['size','size'],['ipd','ipd'],['curve','curve'],['bright','bright']].forEach(([id,k])=>$(id).oninput=e=>{s[k]=+e.target.value;apply()});
-$('up').onclick=()=>{s.y-=8;apply()};$('down').onclick=()=>{s.y+=8;apply()};$('left').onclick=()=>{s.x-=8;apply()};$('right').onclick=()=>{s.x+=8;apply()};$('rotate').onclick=()=>{s.rot=(s.rot+90)%360;apply()};
-$('reset').onclick=()=>{Object.assign(s,{size:100,ipd:4,curve:0,bright:100,x:0,y:0,rot:0});[['size','size'],['ipd','ipd'],['curve','curve'],['bright','bright']].forEach(([id,k])=>$(id).value=s[k]);apply()};
-document.querySelectorAll('[data-bg]').forEach(b=>b.onclick=()=>{s.bg=b.dataset.bg;apply()});
-$('fullscreen').onclick=async()=>{try{if($('viewer').requestFullscreen)await $('viewer').requestFullscreen();else msg('ملء الشاشة غير مدعوم هنا؛ جرّب تدوير الهاتف أفقياً')}catch(e){msg('تعذر تفعيل ملء الشاشة بسبب قيود المتصفح')}};
-$('play').onclick=()=>msg('استخدم أزرار YouTube داخل المشغل. المزامنة الموحدة بين إطاري الفيديو غير متاحة بسبب قيود مشغل YouTube.');
-$('cam').onclick=async()=>{try{if(!navigator.mediaDevices?.getUserMedia)throw Error('افتح الموقع عبر HTTPS في Safari');s.stream=await navigator.mediaDevices.getUserMedia({video:{facingMode:'user'},audio:false});$('preview').srcObject=s.stream;$('preview').classList.remove('hidden');$('camStatus').textContent='الكاميرا تعمل للمعاينة فقط؛ تتبع اليد غير مفعّل.'}catch(e){$('camStatus').textContent='تعذر تشغيل الكاميرا: '+e.message}};
-$('camOff').onclick=()=>{if(s.stream)s.stream.getTracks().forEach(t=>t.stop());s.stream=null;$('preview').srcObject=null;$('preview').classList.add('hidden');$('camStatus').textContent='تم إيقاف الكاميرا'};
-apply();
+const $=id=>document.getElementById(id);
+function videoId(raw){try{const u=new URL(raw);if(u.hostname.includes('youtu.be'))return u.pathname.slice(1).split('/')[0];if(u.hostname.includes('youtube.com')){if(u.pathname==='/watch')return u.searchParams.get('v');const m=u.pathname.match(/\/(embed|shorts|live)\/([^/?]+)/);if(m)return m[2]}}catch(e){}return null}
+$('open').addEventListener('click',()=>{const id=videoId($('url').value.trim());if(!id){alert('الرابط مو صحيح. الصق رابط YouTube كامل.');return}const src='https://www.youtube-nocookie.com/embed/'+encodeURIComponent(id)+'?autoplay=1&playsinline=1&rel=0';$('left').src=src;$('right').src=src;$('viewer').style.display='block';$('viewer').scrollIntoView({behavior:'smooth',block:'start'})});
+$('close').addEventListener('click',()=>{$('left').src='';$('right').src='';$('viewer').style.display='none'});
+$('full').addEventListener('click',async()=>{const el=$('viewer');if(el.style.display==='none'){alert('شغّل فيديو أولاً');return}try{if(el.requestFullscreen)await el.requestFullscreen();else if(el.webkitRequestFullscreen)el.webkitRequestFullscreen()}catch(e){}});
+$('url').addEventListener('keydown',e=>{if(e.key==='Enter')$('open').click()});
 </script></body></html>
