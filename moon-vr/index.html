@@ -1,80 +1,36 @@
 <!doctype html>
 <html lang="ar" dir="rtl">
 <head>
-<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="theme-color" content="#080b14"><title>MOON VR</title>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#080b14">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<title>MOON VR — YouTube 360</title>
 <style>
-:root{color-scheme:dark}*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 50% -20%,#18294b 0,#080b14 55%);color:#f5f7ff;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;min-height:100vh}
-main{max-width:760px;margin:auto;padding:26px 18px 40px}.brand{text-align:center;margin:8px 0 28px}.orb{width:54px;height:54px;border:1px solid #6c91ff;border-radius:50%;margin:0 auto 12px;display:grid;place-items:center;box-shadow:0 0 28px #547cff55;font-size:25px}.brand h1{font-size:30px;letter-spacing:5px;margin:0}.brand p{color:#9ba9c8;margin:9px 0 0;font-size:13px}
-.panel{background:#111827dd;border:1px solid #26334d;border-radius:20px;padding:18px;box-shadow:0 18px 55px #0005}.label{display:block;color:#bdc9e2;font-size:13px;margin:0 0 9px}input{width:100%;padding:15px;border-radius:12px;border:1px solid #34435f;background:#090f1d;color:white;font-size:15px;outline:none}input:focus{border-color:#7194ff}.actions{display:flex;gap:9px;margin-top:12px;flex-wrap:wrap}button{border:0;border-radius:12px;padding:14px 16px;font-weight:700;font-size:14px;cursor:pointer}.primary{background:#6688ff;color:#071126;flex:1}.secondary{background:#202c43;color:#dce6ff}.hint{font-size:12px;color:#9ba9c8;line-height:1.8;margin:13px 2px 0}
-.viewer{margin-top:18px;background:#03050a;border:1px solid #2b3851;border-radius:18px;overflow:hidden;display:none}.viewer-head{display:flex;justify-content:space-between;align-items:center;padding:12px 14px;color:#b7c6e6;font-size:12px}.eyes{display:grid;grid-template-columns:1fr 1fr;gap:3px;padding:0 5px 7px;direction:ltr}.eye{aspect-ratio:1/1;overflow:hidden;background:#000;position:relative}.eye iframe{width:200%;height:100%;border:0;position:absolute;top:0}.eye:first-child iframe{left:0}.eye:last-child iframe{right:0}.eye span{position:absolute;z-index:2;top:7px;left:8px;color:#ffffff70;font-size:9px;pointer-events:none}.viewer-note{padding:0 13px 13px;color:#7888a7;font-size:11px;line-height:1.7}
-.camera-box{margin-top:18px;background:#111827dd;border:1px solid #26334d;border-radius:20px;padding:16px}.camera-stage{position:relative;background:#000;border-radius:14px;overflow:hidden;aspect-ratio:16/9;margin-top:12px;display:none}.camera-stage canvas{width:100%;height:100%;display:block}.camera-status{font-size:12px;color:#9ba9c8;line-height:1.8;margin:10px 2px 0}.footer{text-align:center;color:#667694;font-size:11px;margin-top:22px}
-@media(min-width:600px){.eyes{gap:8px;padding:0 12px 12px}.eye{aspect-ratio:1.15/1}}
-</style></head>
+*{box-sizing:border-box}html,body{margin:0;min-height:100%;background:#070b14;color:#f4f6ff;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}body{background:radial-gradient(ellipse at 50% -20%,#1b2c50 0,#070b14 62%)}main{max-width:760px;margin:auto;padding:24px 16px 38px}.head{text-align:center;margin:12px 0 25px}.logo{width:58px;height:58px;margin:auto auto 12px;border:1px solid #7896ff;border-radius:50%;display:grid;place-items:center;font-size:27px;box-shadow:0 0 30px #5c7fff55}.head h1{font-size:29px;letter-spacing:5px;margin:0}.head p{font-size:13px;color:#9cabc9;margin:9px 0}.panel{background:#111a2bdd;border:1px solid #293753;border-radius:20px;padding:18px;box-shadow:0 16px 45px #0005}.label{display:block;color:#c2cee7;font-size:13px;margin-bottom:9px}input{width:100%;padding:15px;border-radius:12px;border:1px solid #344565;background:#080f1d;color:white;font-size:15px;direction:ltr;text-align:left;outline:none}input:focus{border-color:#7896ff}.buttons{display:flex;gap:9px;margin-top:12px;flex-wrap:wrap}button{border:0;border-radius:12px;padding:14px 16px;font-weight:700;font-size:14px;cursor:pointer}.primary{background:#7896ff;color:#081226;flex:1}.secondary{background:#23314c;color:#e2eaff}.note{font-size:12px;color:#9baac8;line-height:1.9;margin:13px 2px 0}.viewer{display:none;margin-top:18px;border:1px solid #34425d;border-radius:18px;overflow:hidden;background:#000}.vhead{display:flex;justify-content:space-between;align-items:center;padding:12px 13px;background:#101827;color:#c7d4ee;font-size:12px}.eyes{direction:ltr;display:grid;grid-template-columns:1fr 1fr;gap:3px;padding:4px;background:#000}.eye{position:relative;width:100%;aspect-ratio:1/1;overflow:hidden;background:#000}.eye iframe{position:absolute;top:0;width:200%;height:100%;border:0}.eye.left iframe{left:0}.eye.right iframe{right:0}.eye small{position:absolute;z-index:3;top:6px;left:7px;color:#ffffff90;font-size:9px;pointer-events:none}.vfoot{font-size:11px;color:#8796b4;line-height:1.8;padding:10px 13px;background:#101827}.status{font-size:12px;color:#9cabc9;margin:12px 2px 0;line-height:1.8}.tip{margin-top:16px;padding:14px;border:1px solid #293753;border-radius:16px;color:#aab8d4;font-size:12px;line-height:1.9}.foot{text-align:center;color:#647391;font-size:11px;margin-top:22px}@media(min-width:600px){.eye{aspect-ratio:1.1/1}.eyes{gap:7px;padding:8px}}
+</style>
+</head>
 <body><main>
-<header class="brand"><div class="orb">◉</div><h1>MOON VR</h1><p>مشاهدة داخل النظارة والتحكم بمؤشر اليد</p></header>
+<header class="head"><div class="logo">◉</div><h1>MOON VR</h1><p>مشغّل فيديوهات 360° لنظارة الموبايل</p></header>
 <section class="panel">
-<label class="label" for="url">الصق رابط فيديو YouTube هنا</label>
-<input id="url" type="url" inputmode="url" placeholder="https://www.youtube.com/watch?v=..." autocomplete="off">
-<div class="actions"><button class="primary" id="open">تشغيل داخل النظارة</button><button class="secondary" id="full">ملء الشاشة</button></div>
-<p class="hint">حط الآيفون داخل النظارة بعد تشغيل الفيديو. هذا الوضع يقسم الفيديو إلى صورتين للعينين.</p>
+<label class="label" for="yt">رابط فيديو YouTube 360°</label>
+<input id="yt" type="url" inputmode="url" placeholder="https://www.youtube.com/watch?v=..." autocomplete="off">
+<div class="buttons"><button class="primary" id="play">تشغيل بوضع النظارة</button><button class="secondary" id="motion">تفعيل حركة الرأس</button></div>
+<p class="note">الصق رابط فيديو 360° من يوتيوب، وبعد التشغيل حط الآيفون داخل النظارة. الشاشة تنقسم إلى صورتين للعينين.</p>
 </section>
 <section class="viewer" id="viewer">
-<div class="viewer-head"><span>وضع النظارة · صورتان للعينين</span><button class="secondary" id="close" style="padding:7px 11px">إغلاق</button></div>
-<div class="eyes"><div class="eye"><span>LEFT</span><iframe id="left" allow="autoplay; encrypted-media; picture-in-picture; fullscreen; gyroscope; accelerometer" allowfullscreen></iframe></div><div class="eye"><span>RIGHT</span><iframe id="right" allow="autoplay; encrypted-media; picture-in-picture; fullscreen; gyroscope; accelerometer" allowfullscreen></iframe></div></div>
-<div class="viewer-note">هذا تقسيم للشاشة وليس تحويلاً للفيديو العادي إلى 3D حقيقي. فيديوهات 360° تعتمد على دعم YouTube للتضمين.</div>
+<div class="vhead"><span>MOON VR · وضع العدستين</span><button class="secondary" id="close" style="padding:7px 11px">إغلاق</button></div>
+<div class="eyes"><div class="eye left"><small>LEFT</small><iframe id="left" title="العين اليسرى" allow="autoplay; encrypted-media; picture-in-picture; fullscreen; gyroscope; accelerometer; xr-spatial-tracking" allowfullscreen></iframe></div><div class="eye right"><small>RIGHT</small><iframe id="right" title="العين اليمنى" allow="autoplay; encrypted-media; picture-in-picture; fullscreen; gyroscope; accelerometer; xr-spatial-tracking" allowfullscreen></iframe></div></div>
+<div class="vfoot">الفيديو الأحادي 360° يظهر مكرراً للعينين؛ هذا لا يحوّله إلى 3D حقيقي. تحكم يوتيوب بحركة المشهد قد يختلف حسب الفيديو والمتصفح.</div>
 </section>
-<section class="camera-box">
-<label class="label">التحكم بحركة اليد — الكاميرا الخلفية</label>
-<div class="actions"><button class="primary" id="startCam">تشغيل الكاميرا الخلفية</button><button class="secondary" id="stopCam">إيقاف</button></div>
-<div class="camera-stage" id="cameraStage"><canvas id="cameraCanvas"></canvas></div>
-<p class="camera-status" id="cameraStatus">شغّل الكاميرا واسمح للمتصفح باستخدامها. ارفع يدك أمام الكاميرا؛ حرّك السبابة لتحريك المؤشر وقرّب الإبهام من السبابة للنقر.</p>
-</section>
-<div class="footer">MOON VR · iPhone</div>
+<div class="tip"><b>حتى تشتغل حركة الرأس بالآيفون:</b><br>افتح الموقع بمتصفح Safari، اضغط «تفعيل حركة الرأس» ووافق على طلب Motion &amp; Orientation إذا ظهر. لازم يكون الموقع على HTTPS.</div>
+<div class="foot">MOON VR · iPhone Cardboard</div>
 </main>
-<video id="cameraVideo" playsinline muted autoplay style="display:none"></video>
-<script src="https://cdn.jsdelivr.net/npm/@mediapipe/hands/hands.js"></script>
 <script>
 const $=id=>document.getElementById(id);
-function videoId(raw){try{const u=new URL(raw);if(u.hostname.includes('youtu.be'))return u.pathname.slice(1).split('/')[0];if(u.hostname.includes('youtube.com')){if(u.pathname==='/watch')return u.searchParams.get('v');const m=u.pathname.match(/\/(embed|shorts|live)\/([^/?]+)/);if(m)return m[2]}}catch(e){}return null}
-$('open').addEventListener('click',()=>{const id=videoId($('url').value.trim());if(!id){alert('الرابط مو صحيح. الصق رابط YouTube كامل.');return}const src='https://www.youtube-nocookie.com/embed/'+encodeURIComponent(id)+'?autoplay=1&playsinline=1&rel=0';$('left').src=src;$('right').src=src;$('viewer').style.display='block';$('viewer').scrollIntoView({behavior:'smooth',block:'start'})});
-$('close').addEventListener('click',()=>{$('left').src='';$('right').src='';$('viewer').style.display='none'});
-$('full').addEventListener('click',async()=>{const el=$('viewer');if(el.style.display==='none'){alert('شغّل فيديو أولاً');return}try{if(el.requestFullscreen)await el.requestFullscreen();else if(el.webkitRequestFullscreen)el.webkitRequestFullscreen()}catch(e){}});
-$('url').addEventListener('keydown',e=>{if(e.key==='Enter')$('open').click()});
-let stream=null, hands=null, running=false, busy=false, pinching=false, lastClick=0;
-const video=$('cameraVideo'), canvas=$('cameraCanvas'), ctx=canvas.getContext('2d');
-function drawFrame(results){
- const w=canvas.width,h=canvas.height,half=w/2;ctx.clearRect(0,0,w,h);
- if(results.image){ctx.save();ctx.translate(half,0);ctx.scale(-1,1);ctx.drawImage(results.image,0,0,half,h);ctx.restore();ctx.save();ctx.translate(w,0);ctx.scale(-1,1);ctx.drawImage(results.image,0,0,half,h);ctx.restore();}
- const lm=results.multiHandLandmarks&&results.multiHandLandmarks[0];
- if(lm){
-  const p=lm[8],t=lm[4],x=1-p.x,y=p.y;
-  const px=x*half,py=y*h;
-  const pinch=Math.hypot(p.x-t.x,p.y-t.y)<.055;
-  for(const offset of [0,half]){ctx.beginPath();ctx.arc(offset+px,py,13,0,Math.PI*2);ctx.fillStyle=pinch?'#55ffb5':'#75a0ff';ctx.fill();ctx.strokeStyle='#fff';ctx.lineWidth=3;ctx.stroke();}
-  if(pinch&&!pinching&&Date.now()-lastClick>650){lastClick=Date.now();const r=$('cameraStage').getBoundingClientRect();const cx=r.left+(x*r.width),cy=r.top+(y*r.height);const target=document.elementFromPoint(cx,cy);if(target&&target!==canvas&&target!==video)target.click();}
-  pinching=pinch;
- }else{pinching=false;}
-}
-async function startCamera(){
- if(running)return;
- try{
-  if(!navigator.mediaDevices||!navigator.mediaDevices.getUserMedia)throw new Error('المتصفح ما يدعم الكاميرا. افتح الرابط بمتصفح Safari عبر HTTPS.');
-  $('cameraStatus').textContent='دا أفتح الكاميرا الخلفية...';
-  stream=await navigator.mediaDevices.getUserMedia({audio:false,video:{facingMode:{ideal:'environment'},width:{ideal:1280},height:{ideal:720}}});
-  video.srcObject=stream;await video.play();
-  if(typeof Hands==='undefined')throw new Error('تعذر تحميل نظام تتبع اليد. تأكد من اتصال الإنترنت ثم جرّب مرة ثانية.');
-  hands=new Hands({locateFile:file=>'https://cdn.jsdelivr.net/npm/@mediapipe/hands/'+file});
-  hands.setOptions({maxNumHands:1,modelComplexity:1,minDetectionConfidence:.65,minTrackingConfidence:.6});
-  hands.onResults(drawFrame);
-  canvas.width=1280;canvas.height=360;
-  $('cameraStage').style.display='block';running=true;
-  $('cameraStatus').textContent='الكاميرا الخلفية شغالة. خلي يدك واضحة قدام عدسة الكاميرا.';
-  processFrame();
- }catch(e){$('cameraStatus').textContent='ما اشتغلت الكاميرا: '+(e.message||e);if(stream){stream.getTracks().forEach(t=>t.stop());stream=null;}}
-}
-async function processFrame(){if(!running||busy)return;busy=true;try{if(video.readyState>=2)await hands.send({image:video});}catch(e){}busy=false;if(running)requestAnimationFrame(processFrame);}
-function stopCamera(){running=false;busy=false;if(stream){stream.getTracks().forEach(t=>t.stop());stream=null;}video.srcObject=null;if(hands){hands.close();hands=null;}ctx.clearRect(0,0,canvas.width,canvas.height);$('cameraStage').style.display='none';$('cameraStatus').textContent='الكاميرا متوقفة.';}
-$('startCam').addEventListener('click',startCamera);$('stopCam').addEventListener('click',stopCamera);
-document.addEventListener('visibilitychange',()=>{if(document.hidden&&running)stopCamera();});
+function getId(raw){try{const u=new URL(raw);if(u.hostname==="youtu.be"||u.hostname.endsWith(".youtu.be"))return u.pathname.split("/").filter(Boolean)[0]||null;if(u.hostname.includes("youtube.com")){if(u.pathname==="/watch")return u.searchParams.get("v");const m=u.pathname.match(/\/(?:embed|shorts|live)\/([^/?]+)/);if(m)return m[1]}}catch(e){}return null}
+function loadVideo(){const id=getId($("yt").value.trim());if(!id){alert("الرابط مو صحيح. الصق رابط YouTube كامل.");return}const base="https://www.youtube-nocookie.com/embed/"+encodeURIComponent(id)+"?playsinline=1&autoplay=1&controls=1&rel=0&enablejsapi=1";$("left").src=base+"&mute=0";$("right").src=base+"&mute=1";$("viewer").style.display="block";$("viewer").scrollIntoView({behavior:"smooth",block:"start"})}
+$("play").addEventListener("click",loadVideo);$("yt").addEventListener("keydown",e=>{if(e.key==="Enter")loadVideo()});
+$("close").addEventListener("click",()=>{$("left").src="";$("right").src="";$("viewer").style.display="none"});
+$("motion").addEventListener("click",async()=>{try{if(typeof DeviceOrientationEvent!=="undefined"&&typeof DeviceOrientationEvent.requestPermission==="function"){const result=await DeviceOrientationEvent.requestPermission();if(result!=="granted")throw new Error("ما وافقت على صلاحية حركة الجهاز.");$("status")?.textContent="تم السماح بحركة الجهاز.";}else{alert("إذا ما ظهر طلب صلاحية، افتح إعدادات Safari وتأكد من السماح بحركة الجهاز. لازم الموقع يفتح عبر HTTPS.");}}catch(e){alert(e.message||"تعذر تفعيل حركة الرأس. افتح الموقع من Safari وجرب مرة ثانية.");}});
 </script></body></html>
